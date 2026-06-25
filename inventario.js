@@ -114,3 +114,23 @@ console.log("¿Existe algun producto con precio mayor a $500?", existeProductoMa
 const productosMayoresA500 = productos.filter((producto) => producto.precio > 500);
 
 console.log("Productos que cumplen la condicion con filter:", productosMayoresA500);
+
+
+
+// FASE 3: DESAFIO DEL CONTEXTO 
+
+console.log("\n================ FASE 3: DESAFIO DEL CONTEXTO  ================");
+
+const productoConMetodoFlecha = { ...productos[0] };
+
+productoConMetodoFlecha.mostrarNombreFlecha = () => {
+    console.log("Nombre usando funcion flecha:", this.nombre);
+};
+
+productoConMetodoFlecha.mostrarNombreTradicional = function () {
+    console.log("Nombre usando funcion tradicional:", this.nombre);
+};
+
+productoConMetodoFlecha.mostrarNombreFlecha();
+productoConMetodoFlecha.mostrarNombreTradicional();
+
